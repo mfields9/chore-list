@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Daily Chores{% endblock %}
+
+{% block content %}
+  <div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <div class="container-fluid py-3">
+      <h1 class="display-5 fw-bold">Your daily chores</h1>
+      <p class="lead">Keep track of the household chores you want to finish today.</p>
+      <a class="btn btn-primary" href="{{ url_for('add_chore') }}">Add a new chore</a>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header">Chore list</div>
+    <ul class="list-group list-group-flush">
+      {% for chore in chores %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span class="{% if chore.done %}text-decoration-line-through text-muted{% endif %}">{{ chore.title }}</span>
+          {% if chore.done %}
+            <span class="badge text-bg-success">Done</span>
+          {% else %}
+            <span class="badge text-bg-secondary">Not done</span>
+          {% endif %}
+        </li>
+      {% else %}
+        <li class="list-group-item">There are no chores yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}
